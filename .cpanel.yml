@@ -1,0 +1,8 @@
+---
+# Despliegue en cPanel (Git Version Control → Pull or Deploy → Deploy HEAD Commit).
+# Copia la web a la carpeta pública del dominio. No borra nada de lo que ya exista allí.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/hostinge2/public_html/
+    - /bin/cp index.html empresa.html productos.html menu.html $DEPLOYPATH
+    - /bin/cp -R css js assets $DEPLOYPATH
