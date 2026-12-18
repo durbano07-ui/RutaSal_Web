@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Productos y servicios | Ruta Sal</title>
+<meta name="description" content="Restaurante de comida típica, nuestra especialidad la fritada, y minimarket de productos locales.">
+<meta name="theme-color" content="#bab361">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:site_name" content="Ruta Sal">
+<meta property="og:title" content="Productos y servicios | Ruta Sal">
+<meta property="og:description" content="Restaurante de comida típica, nuestra especialidad la fritada, y minimarket de productos locales.">
+<!-- PENDIENTE: al tener dominio, poner la dirección completa (https://dominio/assets/img/compartir.jpg) y añadir og:url -->
+<meta property="og:image" content="assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Ruta Sal e ilustración del local entre montañas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/isotipo.svg">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body id="inicio" data-pagina="productos">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera__fila">
+    <a class="cabecera__logo" href="index.html"><img src="assets/img/logo.svg" width="259" height="91" alt="Ruta Sal, minimarket y comida tradicional"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span><span></span></button>
+    <div class="cabecera__menu" id="menu">
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="empresa.html">Empresa</a>
+        <a href="productos.html" aria-current="page">Productos <br>y servicios</a>
+        <a href="menu.html">Menú</a>
+      </nav>
+      <form class="buscador" role="search" action="menu.html" method="get">
+        <input type="search" name="q" placeholder="Buscar en el menú" aria-label="Buscar platos en el menú" autocomplete="off">
+        <button type="submit" aria-label="Buscar en el menú">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.2" cy="8.2" r="6.7"/><path d="m13.2 13.2 5.3 5.3"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="oscura productos">
+    <h1 class="titulo">Productos y servicios</h1>
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="tarjeta__arte"><img style="--w:222" src="assets/img/restaurante.svg" width="222" height="191" alt=""></div>
+        <h3>Restaurante</h3>
+        <p>Disfruta de una deliciosa variedad de comida típica, preparada con ingredientes frescos y recetas tradicionales que resaltan la esencia de nuestra tierra.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta__arte"><img style="--w:248" src="assets/img/especialidad.svg" width="248" height="209" alt=""></div>
+        <h3>Nuestra especialidad</h3>
+        <p>Encuentra la exquisita fritada, perfectamente acompañada de mote, tortillas, aguacate, ensalada fresca y nuestro infaltable ají casero.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta__arte"><img style="--w:243" src="assets/img/tienda.svg" width="243" height="217" alt=""></div>
+        <h3>Minimarket</h3>
+        <p>En nuestro minimarket encontrarás una variedad de productos locales de excelente calidad, ideales para regalar o disfrutar en casa.</p>
+      </article>
+    </div>
+  </section>
+  <section class="franja">
+    <h2>¡Llévate un pedacito de <br>Salinas de Guaranda contigo!</h2>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="oscura contacto" id="contacto">
+    <div class="contacto__caja">
+      <h2>Contáctanos</h2>
+      <div class="contacto__col">
+        <h3>Dirección</h3>
+        <address>Diagonal a El Salinerito, <br>Salinas de Guaranda, Ecuador.</address>
+        <!-- PENDIENTE: reemplazar por el enlace exacto de Ruta Sal en Google Maps -->
+            <a class="boton boton--claro boton--chico" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ruta%20Sal%2C%20Salinas%20de%20Guaranda%2C%20Ecuador" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="contacto__col redes">
+        <h3>Síguenos en redes</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/rutasal_ec/" target="_blank" rel="noopener"><img src="assets/img/instagram.svg" width="20" height="20" alt="Instagram">@rutasal_ec</a></li>
+          <li><a href="https://www.tiktok.com/@rutasal_ec" target="_blank" rel="noopener"><img src="assets/img/tiktok.svg" width="20" height="20" alt="TikTok">@rutasal_ec</a></li>
+          <!-- PENDIENTE: reemplazar por la dirección exacta de la página de Facebook -->
+          <li><a href="https://www.facebook.com/search/top?q=Ruta%20Sal%20Salinas%20de%20Guaranda" target="_blank" rel="noopener"><img src="assets/img/facebook.svg" width="20" height="20" alt="Facebook">Ruta Sal</a></li>
+        </ul>
+      </div>
+      <div class="contacto__col">
+        <h3>Escríbenos</h3>
+        <a class="contacto__wpp" href="https://wa.me/593993456381?text=Hola%2C%20Ruta%20Sal.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><img src="assets/img/whatsapp.svg" width="26" height="26" alt="">WhatsApp 099 345 6381</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wpp-fijo" href="https://wa.me/593993456381?text=Hola%2C%20Ruta%20Sal.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><img src="assets/img/whatsapp.svg" width="83" height="82" alt="Escríbenos por WhatsApp"></a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

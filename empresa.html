@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Empresa | Ruta Sal</title>
+<meta name="description" content="Conoce la historia, misión y visión de Ruta Sal, en Salinas de Guaranda.">
+<meta name="theme-color" content="#bab361">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:site_name" content="Ruta Sal">
+<meta property="og:title" content="Nuestra historia | Ruta Sal">
+<meta property="og:description" content="Conoce la historia, misión y visión de Ruta Sal, en Salinas de Guaranda.">
+<!-- PENDIENTE: al tener dominio, poner la dirección completa (https://dominio/assets/img/compartir.jpg) y añadir og:url -->
+<meta property="og:image" content="assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Ruta Sal e ilustración del local entre montañas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/isotipo.svg">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body id="inicio" data-pagina="empresa">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera__fila">
+    <a class="cabecera__logo" href="index.html"><img src="assets/img/logo.svg" width="259" height="91" alt="Ruta Sal, minimarket y comida tradicional"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span></span><span></span><span></span></button>
+    <div class="cabecera__menu" id="menu">
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="empresa.html" aria-current="page">Empresa</a>
+        <a href="productos.html">Productos <br>y servicios</a>
+        <a href="menu.html">Menú</a>
+      </nav>
+      <form class="buscador" role="search" action="menu.html" method="get">
+        <input type="search" name="q" placeholder="Buscar en el menú" aria-label="Buscar platos en el menú" autocomplete="off">
+        <button type="submit" aria-label="Buscar en el menú">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.2" cy="8.2" r="6.7"/><path d="m13.2 13.2 5.3 5.3"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="empresa">
+    <svg class="empresa__fondo" viewBox="0 0 1920 1051" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#f6f5ea" d="M-1000 1958 558 400l249 249 402-402 1711 1711z"/></svg>
+    <div class="historia">
+      <img src="assets/img/montanas.svg" width="574" height="429" alt="Ilustración de las montañas de Salinas de Guaranda con el sol detrás">
+      <div class="historia__texto">
+        <h1>Nuestra <br>historia</h1>
+        <p>En Ruta Sal creemos que cada visita debe convertirse en un recuerdo memorable.<br> Nacimos para ofrecer lo mejor de la gastronomía tradicional de Salinas de Guaranda, con sabores auténticos, atención cálida y un espacio que siempre te invite a regresar.</p>
+        <a class="boton" href="https://wa.me/593993456381?text=Hola%2C%20Ruta%20Sal.%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20reservar%20una%20mesa%20para%20" target="_blank" rel="noopener">Contáctanos</a>
+      </div>
+    </div>
+    <div class="pilares">
+      <article class="pilar">
+        <svg class="pilar__check" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="35" fill="#d9d5a8"/><path d="m18 34 12 13 22-22" fill="none" stroke="#3b4c27" stroke-width="4"/></svg>
+        <h3>Misión</h3>
+        <p>Ofrecer experiencias gastronómicas únicas a través de la comida típica y productos locales, destacándonos por la calidad, el servicio excepcional y un profundo compromiso con nuestra comunidad.</p>
+      </article>
+      <article class="pilar">
+        <svg class="pilar__check" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="35" fill="#d9d5a8"/><path d="m18 34 12 13 22-22" fill="none" stroke="#3b4c27" stroke-width="4"/></svg>
+        <h3>Visión</h3>
+        <p>Ser el referente gastronómico y turístico indiscutible en Salinas de Guaranda, promoviendo con orgullo la cultura y los sabores tradicionales de la región.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="oscura contacto" id="contacto">
+    <div class="contacto__caja">
+      <h2>Contáctanos</h2>
+      <div class="contacto__col">
+        <h3>Dirección</h3>
+        <address>Diagonal a El Salinerito, <br>Salinas de Guaranda, Ecuador.</address>
+        <!-- PENDIENTE: reemplazar por el enlace exacto de Ruta Sal en Google Maps -->
+            <a class="boton boton--claro boton--chico" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ruta%20Sal%2C%20Salinas%20de%20Guaranda%2C%20Ecuador" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="contacto__col redes">
+        <h3>Síguenos en redes</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/rutasal_ec/" target="_blank" rel="noopener"><img src="assets/img/instagram.svg" width="20" height="20" alt="Instagram">@rutasal_ec</a></li>
+          <li><a href="https://www.tiktok.com/@rutasal_ec" target="_blank" rel="noopener"><img src="assets/img/tiktok.svg" width="20" height="20" alt="TikTok">@rutasal_ec</a></li>
+          <!-- PENDIENTE: reemplazar por la dirección exacta de la página de Facebook -->
+          <li><a href="https://www.facebook.com/search/top?q=Ruta%20Sal%20Salinas%20de%20Guaranda" target="_blank" rel="noopener"><img src="assets/img/facebook.svg" width="20" height="20" alt="Facebook">Ruta Sal</a></li>
+        </ul>
+      </div>
+      <div class="contacto__col">
+        <h3>Escríbenos</h3>
+        <a class="contacto__wpp" href="https://wa.me/593993456381?text=Hola%2C%20Ruta%20Sal.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><img src="assets/img/whatsapp.svg" width="26" height="26" alt="">WhatsApp 099 345 6381</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wpp-fijo" href="https://wa.me/593993456381?text=Hola%2C%20Ruta%20Sal.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><img src="assets/img/whatsapp.svg" width="83" height="82" alt="Escríbenos por WhatsApp"></a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Archivos fuente del diseño (Illustrator, fuentes originales): no forman parte de la web
+*.zip
+
+# Sistema
+.DS_Store
+Thumbs.db
