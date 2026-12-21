@@ -1,14 +1,20 @@
 /*
   MENÚ DE RUTA SAL. Edita este archivo para cambiar la carta.
 
-  - categorias: cada grupo de la carta (en el orden en que se muestran).
+  - categorias: cada grupo de la carta, en el orden en que se muestran.
   - Cada plato tiene:
-      nombre       Nombre del plato.
-      descripcion  Texto corto (puede quedar vacío: "").
-      precio       Número en dólares, por ejemplo 6.5  →  se muestra "$6.50".
-                   Pon null si no quieres mostrar precio (se mostrará "Consultar").
-      ejemplo      true = plato de muestra. Aparece con la etiqueta "Ejemplo".
-                   BORRA o reemplaza todos los platos de ejemplo antes de publicar.
+      nombre       Nombre del plato (también va en el mensaje del pedido por WhatsApp).
+      descripcion  Texto corto (puede quedar vacío: '').
+      precio       Número en dólares: 6.5 se muestra como "$6.50".
+                   Con null se muestra "Precio a consultar".
+      foto         Opcional. Imagen del plato, por ejemplo 'assets/img/plato-fritada.webp'.
+      fotoTexto    Opcional. Descripción de la foto para personas que no pueden verla.
+
+  Después de editarlo, sube en 1 el número de "js/menu-datos.js?v=2" en menu.html:
+  así los visitantes ven la carta nueva y no la que guardó su navegador.
+
+  Con un solo plato, la carta lo muestra en grande. Al añadir más pasa a cuadrícula;
+  los filtros aparecen desde 2 categorías y el buscador grande desde 5 platos.
 */
 window.MENU = {
   categorias: [
@@ -18,23 +24,10 @@ window.MENU = {
         {
           nombre: 'Fritada',
           descripcion: 'Nuestra especialidad. Acompañada de mote, tortillas, aguacate, ensalada fresca y nuestro infaltable ají casero.',
-          precio: null
-        },
-        { nombre: 'Plato típico de ejemplo', descripcion: 'Reemplaza este texto por la descripción del plato.', precio: null, ejemplo: true },
-        { nombre: 'Sopa del día (ejemplo)', descripcion: 'Reemplaza este texto por la descripción del plato.', precio: null, ejemplo: true }
-      ]
-    },
-    {
-      nombre: 'Bebidas',
-      platos: [
-        { nombre: 'Bebida caliente (ejemplo)', descripcion: 'Por ejemplo: café, chocolate o aguas aromáticas.', precio: null, ejemplo: true },
-        { nombre: 'Jugo natural (ejemplo)', descripcion: 'Reemplaza este texto por los sabores disponibles.', precio: null, ejemplo: true }
-      ]
-    },
-    {
-      nombre: 'Minimarket',
-      platos: [
-        { nombre: 'Producto local (ejemplo)', descripcion: 'Por ejemplo: quesos, chocolates o embutidos de la zona.', precio: null, ejemplo: true }
+          precio: null,
+          foto: 'assets/img/plato-fritada.webp',
+          fotoTexto: 'Plato de fritada con mote'
+        }
       ]
     }
   ]

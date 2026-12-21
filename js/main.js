@@ -62,6 +62,25 @@
     animados.forEach((el) => observador.observe(el));
   }
 
+  // El dibujo de la portada se inserta en la página: así su animación es más fluida que como imagen.
+  // Si algo falla, se queda la imagen, que también se anima sola.
+  const arte = document.querySelector('img.hero__arte');
+  if (arte && suave && 'IntersectionObserver' in window) {
+    const inicio = performance.now();
+    const espera = new Promise((r) => setTimeout(r, 1500)); // deja terminar la animación de entrada
+    Promise.all([fetch(arte.src).then((r) => { if (!r.ok) throw r; return r.text(); }), espera]).then(([texto]) => {
+      const svg = document.importNode(new DOMParser().parseFromString(texto, 'image/svg+xml').documentElement, true);
+      if (svg.localName !== 'svg') return;
+      svg.setAttribute('class', 'hero__arte');
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', arte.alt);
+      arte.replaceWith(svg);
+      // Sigue en el mismo punto del movimiento, sin saltos
+      svg.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = (a.currentTime || 0) + performance.now() - inicio; });
+      new IntersectionObserver(([e]) => svg.classList.toggle('en-pausa', !e.isIntersecting)).observe(svg);
+    }).catch(() => {});
+  }
+
   // Parallax suave de la foto de Salinas
   const franja = document.querySelector('.franja');
   if (franja && suave) {
@@ -79,33 +98,112 @@
     mover();
   }
 
-  // Carrusel de reels: gira sin fin si todos caben; si no, desplaza
+  // Carrusel de reels: cinta sin fin que se desliza sola de derecha a izquierda
   const vista = document.querySelector('.carrusel__vista');
   if (!vista) return;
   const pista = vista.querySelector('.carrusel__pista');
-  let ocupado = false;
-  const mover = async (dir) => {
-    const paso = pista.children[1].offsetLeft - pista.children[0].offsetLeft;
-    const tope = vista.scrollWidth - vista.clientWidth;
-    if (tope > 4) {
-      const fin = dir > 0 ? vista.scrollLeft >= tope - 4 : vista.scrollLeft <= 4;
-      const destino = fin ? (dir > 0 ? 0 : tope) : vista.scrollLeft + dir * paso;
-      vista.scrollTo({ left: destino, behavior: suave ? 'smooth' : 'auto' });
-      return;
+  const originales = [...pista.children];
+  const pausa = document.querySelector('.carrusel__pausa');
+  let tarjetas = [], paso = 0, vuelta = 0, ancho = 0;
+  let pos = 0, velocidad = 0, pendiente = 0; // pendiente: lo que falta por recorrer tras una flecha o un arrastre
+  let quieto = !suave, encima = false, enfocado = false, arrastre = null, visible = false, cuadro = 0, antes = 0;
+
+  const medir = () => {
+    const antesPaso = paso;
+    ancho = vista.clientWidth;
+    paso = originales[0].offsetWidth + parseFloat(getComputedStyle(pista).columnGap);
+    vuelta = paso * originales.length;
+    pos = antesPaso ? pos / antesPaso * paso : (paso - ancho) / 2; // empieza con la primera al centro
+    // Copias suficientes para que nunca se vea el final de la cinta
+    const grupos = Math.ceil(ancho / vuelta) + 1;
+    while (pista.children.length < grupos * originales.length) {
+      const copia = originales[pista.children.length % originales.length].cloneNode(true);
+      copia.setAttribute('aria-hidden', 'true');
+      copia.querySelector('a').tabIndex = -1;
+      pista.append(copia);
     }
-    if (ocupado) return;
-    ocupado = true;
-    vista.style.overflow = 'hidden';
-    const sale = dir > 0 ? pista.firstElementChild : pista.lastElementChild;
-    const copia = sale.cloneNode(true);
-    if (dir > 0) pista.append(copia); else pista.prepend(copia);
-    const cuadros = dir > 0 ? ['none', `translateX(${-paso}px)`] : [`translateX(${-paso}px)`, 'none'];
-    await pista.animate({ transform: cuadros }, { duration: suave ? 450 : 0, easing: 'ease-in-out' }).finished;
-    sale.remove();
-    vista.scrollLeft = 0;
-    vista.style.overflow = '';
-    ocupado = false;
+    tarjetas = [...pista.children];
+    pintar();
   };
-  document.querySelectorAll('.carrusel__flecha').forEach((b) =>
-    b.addEventListener('click', () => mover(Number(b.dataset.dir))));
+  const pintar = () => {
+    const x = ((pos % vuelta) + vuelta) % vuelta;
+    pista.style.transform = `translate3d(${-x}px,0,0)`;
+    const medio = ancho / 2;
+    tarjetas.forEach((li, i) => { // la del centro, más grande
+      const lejos = Math.min(1, Math.abs(i * paso + (paso / 2) - x - medio) / medio);
+      li.style.transform = `scale(${(1.04 - 0.16 * lejos * lejos).toFixed(4)})`;
+    });
+  };
+  const animar = (ahora) => {
+    const dt = Math.min(0.05, (ahora - antes) / 1000);
+    antes = ahora;
+    if (!arrastre) {
+      const meta = quieto || encima || enfocado ? 0 : paso / 6; // una tarjeta cada 6 segundos
+      velocidad += (meta - velocidad) * (1 - Math.exp(-dt * 3)); // frena y arranca con suavidad
+      const tramo = suave ? pendiente * (1 - Math.exp(-dt * 5)) : pendiente;
+      pendiente -= tramo;
+      pos += velocidad * dt + tramo;
+    }
+    pintar();
+    cuadro = visible ? requestAnimationFrame(animar) : 0;
+  };
+
+  vista.classList.add('viva');
+  medir();
+  new ResizeObserver(medir).observe(vista);
+  new IntersectionObserver(([e]) => { // solo trabaja mientras se ve
+    visible = e.isIntersecting;
+    if (visible && !cuadro) { antes = performance.now(); cuadro = requestAnimationFrame(animar); }
+  }).observe(vista);
+
+  document.querySelectorAll('.carrusel__barra [data-dir]').forEach((b) =>
+    b.addEventListener('click', () => { pendiente += Number(b.dataset.dir) * paso; }));
+  const marcarPausa = () => {
+    pausa.classList.toggle('quieto', quieto);
+    pausa.setAttribute('aria-label', quieto ? 'Reanudar movimiento' : 'Pausar movimiento');
+  };
+  pausa.addEventListener('click', () => { quieto = !quieto; marcarPausa(); });
+  marcarPausa();
+
+  vista.addEventListener('pointerenter', (e) => { encima = e.pointerType === 'mouse'; });
+  vista.addEventListener('pointerleave', () => { encima = false; });
+  // Con el teclado, la tarjeta enfocada va al centro
+  vista.addEventListener('focusin', (e) => {
+    if (!e.target.matches(':focus-visible')) return;
+    enfocado = true;
+    const x = ((pos % vuelta) + vuelta) % vuelta;
+    pendiente = tarjetas.indexOf(e.target.closest('li')) * paso + paso / 2 - ancho / 2 - x;
+  });
+  vista.addEventListener('focusout', () => { enfocado = false; });
+
+  // Arrastrar con el mouse o el dedo, con inercia al soltar
+  let arrastrado = false;
+  vista.addEventListener('dragstart', (e) => e.preventDefault());
+  vista.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    arrastrado = false;
+    arrastre = { inicio: e.clientX, x: e.clientX, t: e.timeStamp, v: 0 };
+    pendiente = 0;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!arrastre) return;
+    if (!arrastrado && Math.abs(e.clientX - arrastre.inicio) < 6) return;
+    if (!arrastrado) { arrastrado = true; vista.classList.add('arrastra'); }
+    const dx = arrastre.x - e.clientX;
+    arrastre.v = 0.7 * (dx / Math.max(1, e.timeStamp - arrastre.t)) + 0.3 * arrastre.v;
+    arrastre.x = e.clientX;
+    arrastre.t = e.timeStamp;
+    pos += dx;
+  });
+  const soltar = (e) => {
+    if (!arrastre) return;
+    if (suave && arrastrado && e.timeStamp - arrastre.t < 80) pendiente = arrastre.v * 260;
+    arrastre = null;
+    velocidad = 0;
+    vista.classList.remove('arrastra');
+  };
+  addEventListener('pointerup', soltar);
+  addEventListener('pointercancel', soltar);
+  // Un arrastre no debe abrir el reel
+  vista.addEventListener('click', (e) => { if (arrastrado) { e.preventDefault(); arrastrado = false; } }, true);
 })();

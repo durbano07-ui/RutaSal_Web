@@ -9,7 +9,7 @@
 
   const limpiar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   const escapar = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const precio = (p) => (typeof p === 'number' ? '$' + p.toFixed(2) : 'Consultar');
+  const precio = (p) => (typeof p === 'number' ? '$' + p.toFixed(2) : 'Precio a consultar');
 
   // Resalta las palabras buscadas sin importar tildes ni mayúsculas
   const resaltar = (texto, palabras) => {
@@ -29,6 +29,11 @@
     });
     return html + (abierto ? '</mark>' : '');
   };
+
+  // Con pocos platos sobran los filtros y el buscador grande; reaparecen solos al ampliar la carta
+  const totalPlatos = datos.categorias.reduce((n, c) => n + c.platos.length, 0);
+  filtros.hidden = datos.categorias.length < 2;
+  campo.closest('.carta__buscar').hidden = totalPlatos < 5;
 
   let categoria = 'todas';
   const botones = ['todas', ...datos.categorias.map((c) => c.nombre)].map((nombre) => {
@@ -58,17 +63,26 @@
         });
         total += platos.length;
         if (!platos.length) return '';
-        return `<section class="grupo"><h2>${escapar(c.nombre)}</h2><ul>${platos.map((p, i) => `
-          <li class="plato${p.ejemplo ? ' plato--ejemplo' : ''}" style="--i:${i}">
-            <div class="plato__fila"><h3>${resaltar(p.nombre, palabras)}</h3><span class="plato__precio">${precio(p.precio)}</span></div>
-            ${p.descripcion ? `<p>${resaltar(p.descripcion, palabras)}</p>` : ''}
-            ${p.ejemplo ? '<span class="plato__ejemplo">Ejemplo</span>' : ''}
+        const pedir = (p) => 'https://wa.me/593993456381?text=' + encodeURIComponent(`Hola, Ruta Sal. Quiero pedir: ${p.nombre}.`);
+        return `<section class="grupo${totalPlatos === 1 ? ' grupo--unico' : ''}"><h2>${escapar(c.nombre)}</h2><ul>${platos.map((p, i) => `
+          <li class="plato${p.foto ? ' plato--foto' : ''}" style="--i:${i}">
+            ${p.foto ? `<img class="plato__foto" src="${escapar(p.foto)}" alt="${escapar(p.fotoTexto || p.nombre)}">` : ''}
+            <div class="plato__texto">
+              <div class="plato__fila"><h3>${resaltar(p.nombre, palabras)}</h3><span class="plato__precio">${precio(p.precio)}</span></div>
+              ${p.descripcion ? `<p>${resaltar(p.descripcion, palabras)}</p>` : ''}
+              <a class="plato__pedir" href="${pedir(p)}" target="_blank" rel="noopener"><img src="assets/img/whatsapp.svg" width="26" height="26" alt="">Pedir por WhatsApp</a>
+            </div>
           </li>`).join('')}</ul></section>`;
       }).join('');
 
     if (!total) {
       lista.innerHTML = `<div class="carta__vacio"><p>No encontramos «${escapar(consulta.trim())}» en el menú.</p>
-        <a class="boton" target="_blank" rel="noopener" href="https://wa.me/593993456381?text=${encodeURIComponent('Hola, Ruta Sal. ¿Tienen ' + consulta.trim() + '?')}">Pregúntanos por WhatsApp</a></div>`;
+        <a class="boton" target="_blank" rel="noopener" href="https://wa.me/593993456381?text=${encodeURIComponent('Hola, Ruta Sal. ¿Tienen ' + consulta.trim() + '?')}">Pregúntanos por WhatsApp</a><br><button type="button">Ver todo el menú</button></div>`;
+      lista.querySelector('button').addEventListener('click', () => {
+        campo.value = '';
+        botones[0].click(); // vuelve a «Todo»
+        barra.q.value = '';
+      });
     }
     estado.textContent = palabras.length ? `${total} ${total === 1 ? 'resultado' : 'resultados'} para «${consulta.trim()}»` : '';
 
