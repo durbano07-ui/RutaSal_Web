@@ -8,7 +8,8 @@
   ];
   const RUTAS = 'https://routing.openstreetmap.de/';
   const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const destino = LOCAL.join('%2C');
+  // Google Maps busca la ficha del negocio por su nombre: con coordenadas la ajusta a la calle y queda unos 100 m más arriba
+  const destino = encodeURIComponent('Ruta Sal, Salinas de Guaranda, Ecuador');
 
   // Al cargar, los botones flotantes enseñan su texto unos segundos
   const flotantes = document.querySelector('.flotantes');
